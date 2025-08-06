@@ -1,0 +1,912 @@
+/**
+ * Enhanced CSS Styling for Student Registration System
+ * 
+ * This file contains all styling for the student registration system including:
+ * - Global styles and CSS custom properties
+ * - Form styling and validation states
+ * - Responsive design for mobile, tablet, and desktop
+ * - Animation and transition effects
+ * - Accessibility features
+ * - Dark mode support
+ * 
+ * @author Student Registration System
+ * @version 1.0
+ */
+
+/* ===== CSS CUSTOM PROPERTIES ===== */
+/* Define consistent color scheme and design tokens */
+:root {
+  /* Primary color palette */
+  --primary-color: #2563eb;
+  --primary-hover: #1d4ed8;
+  --secondary-color: #64748b;
+  
+  /* Status colors */
+  --success-color: #059669;
+  --danger-color: #dc2626;
+  --warning-color: #d97706;
+  
+  /* Background colors */
+  --background-color: #f8fafc;
+  --card-background: #ffffff;
+  
+  /* Text colors */
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  
+  /* Border and shadow colors */
+  --border-color: #e2e8f0;
+  --shadow-light: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --shadow-medium: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-large: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* ===== GLOBAL STYLES ===== */
+/* Reset and base styles for consistent rendering */
+* {
+  box-sizing: border-box; /* Include padding and border in element width */
+}
+
+/* Body styling with gradient background */
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Beautiful gradient background */
+  min-height: 100vh; /* Ensure full viewport height */
+  margin: 0;
+  padding: 0;
+}
+
+/* ===== NAVIGATION BAR ENHANCEMENTS ===== */
+/* Sticky navigation with gradient background and blur effect */
+nav {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%);
+  box-shadow: var(--shadow-medium);
+  position: sticky; /* Keep navigation visible when scrolling */
+  top: 0;
+  z-index: 1000; /* Ensure navigation stays above other content */
+  backdrop-filter: blur(10px); /* Modern blur effect */
+}
+
+/* Navigation link styling with hover effects */
+nav a {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+/* Animated underline effect on hover */
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #ffffff;
+  transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+  width: 100%; /* Expand underline on hover */
+}
+
+/* ===== MAIN CONTAINER ENHANCEMENTS ===== */
+/* Card-style container with glass morphism effect */
+.main-container {
+  background: var(--card-background);
+  border-radius: 20px;
+  box-shadow: var(--shadow-large);
+  backdrop-filter: blur(10px); /* Glass effect */
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover effect for main container */
+.main-container:hover {
+  transform: translateY(-2px); /* Slight lift effect */
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* ===== FORM ENHANCEMENTS ===== */
+/* Form group styling with proper spacing */
+.form-group {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+/* Label styling with consistent typography */
+.form-group label {
+  display: block;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Input and select field styling */
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: #ffffff;
+  color: var(--text-primary);
+}
+
+/* Focus state styling with blue ring effect */
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  transform: translateY(-1px); /* Subtle lift effect */
+}
+
+/* Placeholder text styling */
+.form-group input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+/* ===== BUTTON ENHANCEMENTS ===== */
+/* Primary button with gradient background and animations */
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%);
+  color: white;
+  padding: 0.875rem 1.5rem;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-medium);
+}
+
+/* Shimmer effect overlay */
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+/* Shimmer animation on hover */
+.btn-primary:hover::before {
+  left: 100%;
+}
+
+/* Hover state with lift effect */
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-large);
+}
+
+/* Active state for button press */
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* ===== SUCCESS MESSAGE ENHANCEMENTS ===== */
+/* Success notification styling with gradient background */
+.success-message {
+  background: linear-gradient(135deg, var(--success-color) 0%, #047857 100%);
+  color: white;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 500;
+  text-align: center;
+  box-shadow: var(--shadow-medium);
+  animation: slideIn 0.5s ease;
+}
+
+/* Slide-in animation for success messages */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== TABLE ENHANCEMENTS ===== */
+/* Table container with rounded corners and shadow */
+.table-container {
+  background: var(--card-background);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-medium);
+}
+
+/* Table header with gradient background */
+.table-header {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%);
+  color: white;
+  padding: 1.5rem;
+}
+
+.table-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.table-header p {
+  margin: 0.25rem 0 0 0;
+  opacity: 0.9;
+  font-size: 0.875rem;
+}
+
+/* ===== RESPONSIVE TABLE ===== */
+/* Table wrapper with horizontal scroll */
+.table-responsive {
+  overflow-x: auto;
+  border-radius: 0 0 16px 16px;
+}
+
+/* Table styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Table header styling */
+thead {
+  background: #f8fafc;
+}
+
+th {
+  padding: 1rem 1.5rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  border-bottom: 2px solid var(--border-color);
+}
+
+/* Table cell styling */
+td {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color 0.2s ease;
+}
+
+/* Hover effect for table rows */
+tr:hover td {
+  background-color: #f8fafc;
+}
+
+/* ===== COURSE BADGE ===== */
+/* Styled badges for course display */
+.course-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Course-specific badge colors */
+.course-badge.web-development {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: white;
+}
+
+.course-badge.data-science {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+}
+
+.course-badge.ai-ml {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  color: white;
+}
+
+.course-badge.mobile-development {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: white;
+}
+
+.course-badge.cybersecurity {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+}
+
+/* ===== SEARCH AND FILTER ENHANCEMENTS ===== */
+/* Search and filter container styling */
+.search-filter-container {
+  background: var(--card-background);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-medium);
+}
+
+/* Search input styling */
+.search-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Filter select styling */
+.filter-select {
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  font-size: 1rem;
+  background: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Secondary button styling */
+.btn-secondary {
+  background: var(--secondary-color);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: #475569;
+  transform: translateY(-1px);
+}
+
+/* ===== EMPTY STATE ENHANCEMENTS ===== */
+/* Empty state container styling */
+.empty-state {
+  text-align: center;
+  padding: 3rem 2rem;
+}
+
+.empty-state svg {
+  width: 4rem;
+  height: 4rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.empty-state h3 {
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.empty-state p {
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+/* ===== LOADING ANIMATION ===== */
+/* Spinning loader animation */
+.loading {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #fff;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ===== CUSTOM SCROLLBAR ===== */
+/* Webkit scrollbar styling for better UX */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-hover);
+}
+
+/* ===== FOCUS INDICATORS FOR ACCESSIBILITY ===== */
+/* High contrast focus indicators for keyboard navigation */
+*:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* ===== PRINT STYLES ===== */
+/* Optimized styles for printing */
+@media print {
+  nav, .btn-primary, .btn-secondary {
+    display: none; /* Hide navigation and buttons when printing */
+  }
+  
+  .main-container {
+    box-shadow: none;
+    border: 1px solid #000; /* Simple border for print */
+  }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Mobile Devices (≤ 640px) */
+@media (max-width: 640px) {
+  /* Navigation adjustments for mobile */
+  nav .max-w-6xl {
+    padding: 0 1rem;
+  }
+  
+  nav h1 {
+    font-size: 1rem;
+  }
+  
+  nav .flex.space-x-6 {
+    gap: 1rem;
+  }
+  
+  nav a {
+    font-size: 0.875rem;
+  }
+  
+  /* Main container adjustments for mobile */
+  .main-container {
+    margin: 1rem;
+    padding: 1.5rem;
+    border-radius: 16px;
+  }
+  
+  /* Header section adjustments for mobile */
+  .text-center h1 {
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+  
+  .text-center p {
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  
+  /* Form elements adjustments for mobile */
+  .form-group {
+    margin-bottom: 1.25rem;
+  }
+  
+  .form-group label {
+    font-size: 0.75rem;
+    margin-bottom: 0.375rem;
+  }
+  
+  .form-group input,
+  .form-group select {
+    padding: 0.75rem 0.875rem;
+    font-size: 0.875rem;
+    border-radius: 8px;
+  }
+  
+  /* Button adjustments for mobile */
+  .btn-primary {
+    padding: 0.75rem 1.25rem;
+    font-size: 0.875rem;
+    border-radius: 8px;
+  }
+  
+  /* Table responsive adjustments for mobile */
+  .table-responsive {
+    font-size: 0.75rem;
+  }
+  
+  th, td {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+  }
+  
+  /* Search and filter adjustments for mobile */
+  .search-filter-container {
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  .search-filter-container .flex {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .search-input,
+  .filter-select {
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+  }
+  
+  .btn-secondary {
+    padding: 0.625rem 1.25rem;
+    font-size: 0.875rem;
+  }
+  
+  /* Table header adjustments for mobile */
+  .table-header {
+    padding: 1rem;
+  }
+  
+  .table-header h2 {
+    font-size: 1.125rem;
+  }
+  
+  .table-header p {
+    font-size: 0.75rem;
+  }
+  
+  /* Empty state adjustments for mobile */
+  .empty-state {
+    padding: 2rem 1rem;
+  }
+  
+  .empty-state svg {
+    width: 3rem;
+    height: 3rem;
+  }
+  
+  .empty-state h3 {
+    font-size: 1.125rem;
+  }
+  
+  .empty-state p {
+    font-size: 0.875rem;
+  }
+}
+
+/* Tablet Devices (641px – 1024px) */
+@media (min-width: 641px) and (max-width: 1024px) {
+  /* Navigation adjustments for tablet */
+  nav .max-w-6xl {
+    padding: 0 1.5rem;
+  }
+  
+  nav h1 {
+    font-size: 1.125rem;
+  }
+  
+  /* Main container adjustments for tablet */
+  .main-container {
+    margin: 2rem;
+    padding: 2rem;
+    max-width: 600px;
+  }
+  
+  /* Header section adjustments for tablet */
+  .text-center h1 {
+    font-size: 2.25rem;
+  }
+  
+  .text-center p {
+    font-size: 0.9375rem;
+  }
+  
+  /* Form elements adjustments for tablet */
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+  
+  .form-group label {
+    font-size: 0.8125rem;
+  }
+  
+  .form-group input,
+  .form-group select {
+    padding: 0.875rem 1rem;
+    font-size: 0.9375rem;
+  }
+  
+  /* Button adjustments for tablet */
+  .btn-primary {
+    padding: 0.875rem 1.5rem;
+    font-size: 0.9375rem;
+  }
+  
+  /* Table responsive adjustments for tablet */
+  .table-responsive {
+    font-size: 0.875rem;
+  }
+  
+  th, td {
+    padding: 0.875rem 1.25rem;
+    font-size: 0.875rem;
+  }
+  
+  /* Search and filter adjustments for tablet */
+  .search-filter-container {
+    padding: 1.25rem;
+  }
+  
+  .search-filter-container .flex {
+    gap: 1rem;
+  }
+  
+  .search-input,
+  .filter-select {
+    padding: 0.75rem 1rem;
+    font-size: 0.9375rem;
+  }
+  
+  .btn-secondary {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9375rem;
+  }
+  
+  /* Table header adjustments for tablet */
+  .table-header {
+    padding: 1.25rem;
+  }
+  
+  .table-header h2 {
+    font-size: 1.125rem;
+  }
+  
+  .table-header p {
+    font-size: 0.8125rem;
+  }
+  
+  /* Empty state adjustments for tablet */
+  .empty-state {
+    padding: 2.5rem 1.5rem;
+  }
+  
+  .empty-state svg {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+  
+  .empty-state h3 {
+    font-size: 1.125rem;
+  }
+  
+  .empty-state p {
+    font-size: 0.9375rem;
+  }
+}
+
+/* Desktop Devices (≥ 1025px) */
+@media (min-width: 1025px) {
+  /* Navigation adjustments for desktop */
+  nav .max-w-6xl {
+    padding: 0 2rem;
+  }
+  
+  nav h1 {
+    font-size: 1.25rem;
+  }
+  
+  nav .flex.space-x-6 {
+    gap: 2rem;
+  }
+  
+  /* Main container adjustments for desktop */
+  .main-container {
+    margin: 2rem auto;
+    padding: 2.5rem;
+    max-width: 500px;
+  }
+  
+  /* Header section adjustments for desktop */
+  .text-center h1 {
+    font-size: 2.5rem;
+  }
+  
+  .text-center p {
+    font-size: 1rem;
+  }
+  
+  /* Form elements adjustments for desktop */
+  .form-group {
+    margin-bottom: 1.75rem;
+  }
+  
+  .form-group label {
+    font-size: 0.875rem;
+  }
+  
+  .form-group input,
+  .form-group select {
+    padding: 1rem 1.25rem;
+    font-size: 1rem;
+  }
+  
+  /* Button adjustments for desktop */
+  .btn-primary {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+  }
+  
+  /* Table responsive adjustments for desktop */
+  .table-responsive {
+    font-size: 0.9375rem;
+  }
+  
+  th, td {
+    padding: 1.25rem 1.5rem;
+    font-size: 0.9375rem;
+  }
+  
+  /* Search and filter adjustments for desktop */
+  .search-filter-container {
+    padding: 1.5rem;
+  }
+  
+  .search-filter-container .flex {
+    gap: 1.5rem;
+  }
+  
+  .search-input,
+  .filter-select {
+    padding: 0.875rem 1.25rem;
+    font-size: 1rem;
+  }
+  
+  .btn-secondary {
+    padding: 0.875rem 1.75rem;
+    font-size: 1rem;
+  }
+  
+  /* Table header adjustments for desktop */
+  .table-header {
+    padding: 1.5rem;
+  }
+  
+  .table-header h2 {
+    font-size: 1.25rem;
+  }
+  
+  .table-header p {
+    font-size: 0.875rem;
+  }
+  
+  /* Empty state adjustments for desktop */
+  .empty-state {
+    padding: 3rem 2rem;
+  }
+  
+  .empty-state svg {
+    width: 4rem;
+    height: 4rem;
+  }
+  
+  .empty-state h3 {
+    font-size: 1.25rem;
+  }
+  
+  .empty-state p {
+    font-size: 1rem;
+  }
+  
+  /* Enhanced hover effects for desktop */
+  .main-container:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  }
+  
+  .btn-primary:hover {
+    transform: translateY(-3px);
+  }
+  
+  .btn-secondary:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* ===== LANDSCAPE MOBILE OPTIMIZATION ===== */
+/* Special adjustments for mobile devices in landscape orientation */
+@media (max-width: 640px) and (orientation: landscape) {
+  .main-container {
+    margin: 0.5rem;
+    padding: 1rem;
+  }
+  
+  .form-group {
+    margin-bottom: 1rem;
+  }
+  
+  .text-center h1 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .text-center p {
+    font-size: 0.75rem;
+  }
+}
+
+/* ===== HIGH DPI DISPLAYS ===== */
+/* Optimized styling for high-resolution displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .main-container {
+    border-width: 0.5px; /* Thinner borders for crisp display */
+  }
+  
+  .form-group input,
+  .form-group select {
+    border-width: 1px; /* Thinner borders for crisp display */
+  }
+}
+
+/* ===== REDUCED MOTION FOR ACCESSIBILITY ===== */
+/* Respect user's motion preferences for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .btn-primary::before {
+    display: none; /* Disable shimmer effect for users who prefer reduced motion */
+  }
+}
+
+/* ===== DARK MODE SUPPORT ===== */
+/* Automatic dark mode styling based on user preference */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --card-background: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --border-color: #334155;
+    --background-color: #0f172a;
+  }
+  
+  body {
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  }
+  
+  .form-group input,
+  .form-group select {
+    background: #334155;
+    color: #f1f5f9;
+  }
+  
+  .form-group input::placeholder {
+    color: #94a3b8;
+  }
+}
