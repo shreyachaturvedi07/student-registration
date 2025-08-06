@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Records - Registration System</title>
+  
+  <!-- External CSS Libraries -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <link href="styles.css" rel="stylesheet" />
+  
+  <!-- Google Fonts - Inter for modern typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- ===== NAVIGATION BAR ===== -->
+  <!-- Sticky navigation with gradient background and responsive design -->
+  <nav class="bg-blue-600 text-white shadow-lg">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex justify-between items-center py-4">
+        <!-- Logo and Brand -->
+        <div class="flex items-center space-x-4">
+          <h1 class="text-xl font-bold">🎓 Student Registration System</h1>
+        </div>
+        
+        <!-- Navigation Links -->
+        <div class="flex space-x-6">
+          <a href="index.html" class="hover:text-blue-200 transition-colors font-medium">Registration</a>
+          <a href="display.html" class="hover:text-blue-200 transition-colors font-medium">View Records</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <!-- Responsive container with proper spacing and max-width -->
+  <div class="max-w-6xl mx-auto px-4 py-8">
+    
+    <!-- ===== HEADER SECTION ===== -->
+    <!-- Page title and description for clear context -->
+    <div class="text-center mb-8">
+      <h1 class="text-3xl font-bold text-blue-600 mb-2">📋 Student Records</h1>
+      <p class="text-gray-600 text-sm leading-relaxed">
+        View all registered student information in an organized and responsive layout.
+      </p>
+    </div>
+
+    <!-- ===== SEARCH AND FILTER SECTION ===== -->
+    <!-- Interactive search and filter controls for data management -->
+    <div class="search-filter-container">
+      <div class="flex flex-col md:flex-row gap-4">
+        <!-- Search Input - Real-time filtering by name, ID, or email -->
+        <div class="flex-1">
+          <input 
+            type="text" 
+            id="searchInput" 
+            placeholder="Search by name, ID, or email..." 
+            class="search-input"
+          />
+        </div>
+        
+        <!-- Filter Controls - Course filter and clear button -->
+        <div class="flex gap-2">
+          <!-- Course Filter Dropdown -->
+          <select id="courseFilter" class="filter-select">
+            <option value="">All Courses</option>
+            <option value="Web Development">Web Development</option>
+            <option value="Data Science">Data Science</option>
+            <option value="AI & ML">AI & ML</option>
+            <option value="Mobile Development">Mobile Development</option>
+            <option value="Cybersecurity">Cybersecurity</option>
+          </select>
+          
+          <!-- Clear Filters Button -->
+          <button id="clearFilters" class="btn-secondary">
+            Clear
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== RECORDS DISPLAY SECTION ===== -->
+    <!-- Main table container with responsive design -->
+    <div class="table-container">
+      
+      <!-- ===== TABLE HEADER ===== -->
+      <!-- Header with title and record count -->
+      <div class="table-header">
+        <h2>Registered Students</h2>
+        <p id="recordCount">Total Records: 0</p>
+      </div>
+
+      <!-- ===== RESPONSIVE TABLE ===== -->
+      <!-- Table wrapper with horizontal scroll for mobile devices -->
+      <div class="table-responsive">
+        <table>
+          <!-- Table Header Row -->
+          <thead>
+            <tr>
+              <th>Student Name</th>
+              <th>Student ID</th>
+              <th>Email ID</th>
+              <th>Contact No.</th>
+              <th>Course</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          
+          <!-- Table Body - Dynamically populated by JavaScript -->
+          <tbody id="studentRecords">
+            <!-- Student records will be dynamically inserted here -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ===== EMPTY STATE ===== -->
+      <!-- Displayed when no records are found -->
+      <div id="emptyState" class="empty-state hidden">
+        <!-- Empty state icon -->
+        <div class="text-gray-400 mb-4">
+          <svg class="mx-auto h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+        
+        <!-- Empty state message -->
+        <h3>No Records Found</h3>
+        <p>No student records are available. Register a new student to get started.</p>
+        
+        <!-- Call-to-action button -->
+        <a href="index.html" class="btn-primary inline-flex items-center mt-4">
+          Register New Student
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <!-- Load the display system functionality -->
+  <script src="display.js"></script>
+</body>
+</html> 

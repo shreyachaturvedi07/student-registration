@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration</title>
+  
+  <!-- External CSS Libraries -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <link href="styles.css" rel="stylesheet" />
+  
+  <!-- Google Fonts - Inter for modern typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- ===== NAVIGATION BAR ===== -->
+  <!-- Sticky navigation with gradient background and responsive design -->
+  <nav class="bg-blue-600 text-white shadow-lg">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex justify-between items-center py-4">
+        <!-- Logo and Brand -->
+        <div class="flex items-center space-x-4">
+          <h1 class="text-xl font-bold">🎓 Student Registration System</h1>
+        </div>
+        
+        <!-- Navigation Links -->
+        <div class="flex space-x-6">
+          <a href="index.html" class="hover:text-blue-200 transition-colors font-medium">Registration</a>
+          <a href="display.html" class="hover:text-blue-200 transition-colors font-medium">View Records</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <!-- Centered container with responsive padding and max-width -->
+  <div class="flex items-center justify-center min-h-screen py-8 px-4">
+    <div class="main-container p-8 w-full max-w-md">
+      
+      <!-- ===== HEADER SECTION ===== -->
+      <!-- Welcome message with catchy title and descriptive text -->
+      <div class="text-center mb-8">
+        <h1 class="text-3xl font-bold text-blue-600 mb-2">🎓 Student Registration System</h1>
+        <p class="text-gray-600 text-sm leading-relaxed">
+          Welcome to our comprehensive student registration platform! 
+          Register for your preferred course and join our learning community. 
+          Quick, secure, and hassle-free enrollment process.
+        </p>
+      </div>
+      
+      <!-- ===== REGISTRATION FORM ===== -->
+      <!-- Form title for clear section identification -->
+      <h2 class="text-2xl font-bold text-center mb-6">Student Registration</h2>
+      
+      <!-- Main registration form with comprehensive validation -->
+      <form id="registrationForm" class="space-y-6">
+        
+        <!-- ===== STUDENT NAME FIELD ===== -->
+        <!-- Required field with letters-only validation -->
+        <div class="form-group">
+          <label for="studentName">Student Name *</label>
+          <input 
+            type="text" 
+            id="studentName" 
+            name="studentName" 
+            placeholder="Enter your full name"
+            required 
+          />
+        </div>
+
+        <!-- ===== STUDENT ID FIELD ===== -->
+        <!-- Required field with numeric validation (4-10 digits) -->
+        <div class="form-group">
+          <label for="studentId">Student ID *</label>
+          <input 
+            type="text" 
+            id="studentId" 
+            name="studentId" 
+            placeholder="Enter your student ID"
+            required 
+          />
+        </div>
+
+        <!-- ===== EMAIL ID FIELD ===== -->
+        <!-- Required field with email format validation -->
+        <div class="form-group">
+          <label for="emailId">Email ID *</label>
+          <input 
+            type="email" 
+            id="emailId" 
+            name="emailId" 
+            placeholder="Enter your email address"
+            required 
+          />
+        </div>
+
+        <!-- ===== CONTACT NUMBER FIELD ===== -->
+        <!-- Required field with phone number validation (10-15 digits) -->
+        <div class="form-group">
+          <label for="contactNumber">Contact Number *</label>
+          <input 
+            type="tel" 
+            id="contactNumber" 
+            name="contactNumber" 
+            placeholder="Enter your phone number"
+            required 
+          />
+        </div>
+
+        <!-- ===== COURSE SELECTION FIELD ===== -->
+        <!-- Required dropdown with predefined course options -->
+        <div class="form-group">
+          <label for="course">Course *</label>
+          <select 
+            id="course" 
+            name="course" 
+            required
+          >
+            <option value="">Select your course</option>
+            <option value="Web Development">Web Development</option>
+            <option value="Data Science">Data Science</option>
+            <option value="AI & ML">AI & ML</option>
+            <option value="Mobile Development">Mobile Development</option>
+            <option value="Cybersecurity">Cybersecurity</option>
+          </select>
+        </div>
+
+        <!-- ===== SUBMIT BUTTON ===== -->
+        <!-- Primary action button with gradient styling -->
+        <button 
+          type="submit" 
+          class="btn-primary w-full"
+        >
+          Register Now
+        </button>
+      </form>
+      
+      <!-- ===== SUCCESS MESSAGE ===== -->
+      <!-- Hidden success notification that appears after successful registration -->
+      <p id="successMsg" class="success-message mt-4 hidden">Registration Successful!</p>
+    </div>
+  </div>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <!-- Load the registration system functionality -->
+  <script src="script.js"></script>
+</body>
+</html>
