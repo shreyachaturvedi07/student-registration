@@ -16,29 +16,29 @@
 /* ===== CSS CUSTOM PROPERTIES ===== */
 /* Define consistent color scheme and design tokens */
 :root {
-  /* Primary color palette */
-  --primary-color: #2563eb;
-  --primary-hover: #1d4ed8;
-  --secondary-color: #64748b;
+  /* Dark navy blue and white color palette */
+  --primary-color: #1e3a8a;        /* Dark navy blue */
+  --primary-hover: #1e40af;        /* Darker navy blue for hover */
+  --secondary-color: #3b82f6;      /* Bright blue accent */
   
   /* Status colors */
-  --success-color: #059669;
-  --danger-color: #dc2626;
-  --warning-color: #d97706;
+  --success-color: #059669;        /* Emerald green */
+  --danger-color: #dc2626;         /* Red */
+  --warning-color: #d97706;        /* Orange */
   
   /* Background colors */
-  --background-color: #f8fafc;
-  --card-background: #ffffff;
+  --background-color: #ffffff;      /* Pure white */
+  --card-background: #ffffff;      /* Pure white */
   
   /* Text colors */
-  --text-primary: #1e293b;
-  --text-secondary: #64748b;
+  --text-primary: #0f172a;         /* Dark navy */
+  --text-secondary: #1e293b;       /* Navy gray */
   
   /* Border and shadow colors */
-  --border-color: #e2e8f0;
-  --shadow-light: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
-  --shadow-medium: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --shadow-large: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --border-color: #1e293b;        /* Navy border */
+  --shadow-light: 0 1px 3px 0 rgba(30, 58, 138, 0.1), 0 1px 2px 0 rgba(30, 58, 138, 0.06);
+  --shadow-medium: 0 4px 6px -1px rgba(30, 58, 138, 0.1), 0 2px 4px -1px rgba(30, 58, 138, 0.06);
+  --shadow-large: 0 10px 15px -3px rgba(30, 58, 138, 0.1), 0 4px 6px -2px rgba(30, 58, 138, 0.05);
 }
 
 /* ===== GLOBAL STYLES ===== */
@@ -47,10 +47,10 @@
   box-sizing: border-box; /* Include padding and border in element width */
 }
 
-/* Body styling with gradient background */
+/* Body styling with pure white background */
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Beautiful gradient background */
+  background-color: #ffffff; /* Pure white background */
   min-height: 100vh; /* Ensure full viewport height */
   margin: 0;
   padding: 0;

@@ -267,8 +267,8 @@ class StudentRegistrationSystem {
         // Check for duplicate student ID
         if (this.isStudentIdExists(studentData.studentId)) {
             this.showNotification('A student with this ID already exists.', 'error');
-            return;
-        }
+    return;
+  }
 
         // Add student to array and save to localStorage
         this.students.push(studentData);
