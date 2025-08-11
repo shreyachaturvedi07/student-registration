@@ -16,10 +16,10 @@
 /* ===== CSS CUSTOM PROPERTIES ===== */
 /* Define consistent color scheme and design tokens */
 :root {
-  /* Dark navy blue and white color palette */
-  --primary-color: #1e3a8a;        /* Dark navy blue */
-  --primary-hover: #1e40af;        /* Darker navy blue for hover */
-  --secondary-color: #3b82f6;      /* Bright blue accent */
+  /* Modern blue/cyan palette */
+  --primary-color: #2563eb;        /* Blue 600 */
+  --primary-hover: #1d4ed8;        /* Blue 700 */
+  --secondary-color: #06b6d4;      /* Cyan 500 */
   
   /* Status colors */
   --success-color: #059669;        /* Emerald green */
@@ -35,7 +35,7 @@
   --text-secondary: #1e293b;       /* Navy gray */
   
   /* Border and shadow colors */
-  --border-color: #1e293b;        /* Navy border */
+  --border-color: #e2e8f0;        /* Light gray border */
   --shadow-light: 0 1px 3px 0 rgba(30, 58, 138, 0.1), 0 1px 2px 0 rgba(30, 58, 138, 0.06);
   --shadow-medium: 0 4px 6px -1px rgba(30, 58, 138, 0.1), 0 2px 4px -1px rgba(30, 58, 138, 0.06);
   --shadow-large: 0 10px 15px -3px rgba(30, 58, 138, 0.1), 0 4px 6px -2px rgba(30, 58, 138, 0.05);
@@ -50,7 +50,7 @@
 /* Body styling with pure white background */
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: #ffffff; /* Pure white background */
+  background-color: var(--background-color);
   min-height: 100vh; /* Ensure full viewport height */
   margin: 0;
   padding: 0;
@@ -81,7 +81,7 @@ nav a::after {
   left: 0;
   width: 0;
   height: 2px;
-  background: #ffffff;
+  background: var(--secondary-color);
   transition: width 0.3s ease;
 }
 
@@ -129,7 +129,7 @@ nav a:hover::after {
 .form-group select {
   width: 100%;
   padding: 0.875rem 1rem;
-  border: 2px solid var(--border-color);
+  border: 1.5px solid var(--border-color);
   border-radius: 12px;
   font-size: 1rem;
   transition: all 0.3s ease;
@@ -155,7 +155,7 @@ nav a:hover::after {
 /* ===== BUTTON ENHANCEMENTS ===== */
 /* Primary button with gradient background and animations */
 .btn-primary {
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%);
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
   color: white;
   padding: 0.875rem 1.5rem;
   border: none;
@@ -233,7 +233,7 @@ nav a:hover::after {
 
 /* Table header with gradient background */
 .table-header {
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%);
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
   color: white;
   padding: 1.5rem;
 }
@@ -386,7 +386,7 @@ tr:hover td {
 }
 
 .btn-secondary:hover {
-  background: #475569;
+  background: #0891b2; /* darker cyan */
   transform: translateY(-1px);
 }
 
@@ -889,11 +889,11 @@ tr:hover td {
 /* Automatic dark mode styling based on user preference */
 @media (prefers-color-scheme: dark) {
   :root {
-    --card-background: #1e293b;
-    --text-primary: #f1f5f9;
-    --text-secondary: #cbd5e1;
-    --border-color: #334155;
-    --background-color: #0f172a;
+    --card-background: #0b1220;  /* deeper card */
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+    --border-color: #1f2937;
+    --background-color: #0a0f1c;  /* deep background */
   }
   
   body {
@@ -902,8 +902,9 @@ tr:hover td {
   
   .form-group input,
   .form-group select {
-    background: #334155;
-    color: #f1f5f9;
+    background: #111827;
+    color: #e5e7eb;
+    border-color: #374151;
   }
   
   .form-group input::placeholder {
