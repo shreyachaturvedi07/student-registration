@@ -81,16 +81,34 @@ class StudentRecordsDisplay {
      * Automatically shows/hides scrollbar based on table content width
      */
     setupDynamicScrollbar() {
-        // Add dynamic scrollbar functionality
+        // Add dynamic vertical scrollbar functionality for table body
         const tableContainer = document.querySelector('.table-responsive');
-        if (tableContainer) {
-            this.updateScrollbar(tableContainer);
-            
-            // Update scrollbar on window resize for responsive behavior
-            window.addEventListener('resize', () => {
-                this.updateScrollbar(tableContainer);
-            });
-        }
+        if (!tableContainer) return;
+
+        const MAX_TABLE_HEIGHT_PX = 360; // approx. 6-8 rows visible depending on viewport
+
+        const applyVerticalScrollIfNeeded = () => {
+            const tableElement = tableContainer.querySelector('table');
+            if (!tableElement) return;
+
+            // Calculate current table height
+            const tableHeight = tableElement.offsetHeight;
+
+            if (tableHeight > MAX_TABLE_HEIGHT_PX) {
+                tableContainer.style.maxHeight = `${MAX_TABLE_HEIGHT_PX}px`;
+                tableContainer.style.overflowY = 'auto';
+            } else {
+                tableContainer.style.maxHeight = '';
+                tableContainer.style.overflowY = '';
+            }
+        };
+
+        // Initial apply and on resize
+        applyVerticalScrollIfNeeded();
+        window.addEventListener('resize', applyVerticalScrollIfNeeded);
+
+        // Re-apply after each render (called explicitly after render)
+        this.applyVerticalScrollIfNeeded = applyVerticalScrollIfNeeded;
     }
 
     /**
@@ -252,6 +270,9 @@ class StudentRecordsDisplay {
             const tableContainer = document.querySelector('.table-responsive');
             if (tableContainer) {
                 this.updateScrollbar(tableContainer);
+                if (typeof this.applyVerticalScrollIfNeeded === 'function') {
+                    this.applyVerticalScrollIfNeeded();
+                }
             }
         }, 100);
     }
@@ -559,11 +580,9 @@ class StudentRecordsDisplay {
     }
 }
 
-// Initialize the display system when DOM is loaded
+// Initialize the display system when DOM is loaded and expose globally
 let studentDisplay;
 document.addEventListener('DOMContentLoaded', () => {
     studentDisplay = new StudentRecordsDisplay();
+    window.studentDisplay = studentDisplay;
 });
-
-// Export for global access (used by registration page)
-window.studentDisplay = studentDisplay; 

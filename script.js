@@ -264,6 +264,19 @@ class StudentRegistrationSystem {
             registrationDate: new Date().toISOString() // Add timestamp
         };
 
+        // Prevent adding an entirely empty row (defensive check)
+        const isCompletelyEmpty = (
+            studentData.studentName === '' &&
+            studentData.studentId === '' &&
+            studentData.emailId === '' &&
+            studentData.contactNumber === '' &&
+            (!studentData.course || studentData.course === '')
+        );
+        if (isCompletelyEmpty) {
+            this.showNotification('Please fill in the form before submitting.', 'error');
+            return;
+        }
+
         // Check for duplicate student ID
         if (this.isStudentIdExists(studentData.studentId)) {
             this.showNotification('A student with this ID already exists.', 'error');
@@ -280,7 +293,7 @@ class StudentRegistrationSystem {
         // Reset form for next entry
         e.target.reset();
 
-        // Update display page if it exists (for real-time updates)
+        // Update records section if present (same-page or other page)
         if (window.studentDisplay) {
             window.studentDisplay.loadStudents();
             window.studentDisplay.renderRecords();
