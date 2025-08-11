@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Student Registration</title>
+  <meta name="description" content="Student Registration System: register students with validation, save records locally, and view/manage student data." />
+  <meta name="author" content="Student Registration" />
+  <title>Student Registration System</title>
   
   <!-- External CSS Libraries -->
   <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
@@ -53,7 +55,7 @@
       <h2 class="text-2xl font-bold text-center mb-6">Student Registration</h2>
       
       <!-- Main registration form with comprehensive validation -->
-      <form id="registrationForm" class="space-y-6">
+      <form id="registrationForm" class="space-y-6" autocomplete="on">
         
         <!-- ===== STUDENT NAME FIELD ===== -->
         <!-- Required field with letters-only validation -->
@@ -64,6 +66,10 @@
             id="studentName" 
             name="studentName" 
             placeholder="Enter your full name"
+            autocomplete="name"
+            minlength="2"
+            maxlength="50"
+            pattern="[A-Za-z\s]{2,50}"
             required 
           />
         </div>
@@ -77,6 +83,11 @@
             id="studentId" 
             name="studentId" 
             placeholder="Enter your student ID"
+            inputmode="numeric"
+            autocomplete="off"
+            minlength="4"
+            maxlength="10"
+            pattern="[0-9]{4,10}"
             required 
           />
         </div>
@@ -90,6 +101,7 @@
             id="emailId" 
             name="emailId" 
             placeholder="Enter your email address"
+            autocomplete="email"
             required 
           />
         </div>
@@ -103,6 +115,11 @@
             id="contactNumber" 
             name="contactNumber" 
             placeholder="Enter your phone number"
+            inputmode="numeric"
+            autocomplete="tel"
+            minlength="10"
+            maxlength="15"
+            pattern="[0-9]{10,15}"
             required 
           />
         </div>
@@ -137,13 +154,84 @@
       
       <!-- ===== SUCCESS MESSAGE ===== -->
       <!-- Hidden success notification that appears after successful registration -->
-      <p id="successMsg" class="success-message mt-4 hidden">Registration Successful!</p>
+      <p id="successMsg" class="success-message mt-4 hidden" role="status" aria-live="polite">Registration Successful!</p>
+    </div>
+  </div>
+
+  <!-- ===== STUDENT RECORDS SECTION (ON SAME PAGE) ===== -->
+  <div class="max-w-6xl mx-auto px-4 py-8">
+    <!-- Header -->
+    <div class="text-center mb-8">
+      <h2 class="text-3xl font-bold text-blue-600 mb-2">📋 Student Records</h2>
+      <p class="text-gray-600 text-sm leading-relaxed">
+        View, search, and manage all registered student details below.
+      </p>
+    </div>
+
+    <!-- Search and Filter -->
+    <div class="search-filter-container">
+      <div class="flex flex-col md:flex-row gap-4">
+        <div class="flex-1">
+          <input 
+            type="text" 
+            id="searchInput" 
+            placeholder="Search by name, ID, or email..." 
+            class="search-input"
+          />
+        </div>
+        <div class="flex gap-2">
+          <select id="courseFilter" class="filter-select">
+            <option value="">All Courses</option>
+            <option value="Web Development">Web Development</option>
+            <option value="Data Science">Data Science</option>
+            <option value="AI & ML">AI & ML</option>
+            <option value="Mobile Development">Mobile Development</option>
+            <option value="Cybersecurity">Cybersecurity</option>
+          </select>
+          <button id="clearFilters" class="btn-secondary">Clear</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Table Container -->
+    <div class="table-container">
+      <div class="table-header">
+        <h2>Registered Students</h2>
+        <p id="recordCount">Total Records: 0</p>
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Student Name</th>
+              <th>Student ID</th>
+              <th>Email ID</th>
+              <th>Contact No.</th>
+              <th>Course</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="studentRecords"></tbody>
+        </table>
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="empty-state hidden">
+        <div class="text-gray-400 mb-4">
+          <svg class="mx-auto h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+        <h3>No Records Found</h3>
+        <p>No student records are available. Register a new student to get started.</p>
+      </div>
     </div>
   </div>
 
   <!-- ===== JAVASCRIPT ===== -->
-  <!-- Load the registration system functionality -->
+  <!-- Load functionality: registration and records display on same page -->
   <script src="script.js"></script>
+  <script src="display.js"></script>
 </body>
 </html>
-git init
